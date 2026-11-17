@@ -1,0 +1,12 @@
+# secrets: never commit
+.env
+
+# local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# blinding keys (dialogue ID -> strategy, selection reasons).
+# Coders must not see these, so they stay out of the shared repo.
+keys/

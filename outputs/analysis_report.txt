@@ -1,0 +1,107 @@
+Rows: 120 per coder. Codes valid.
+
+== Inter-coder reliability ==
+topic_location (n=120): agreement 86.7%, kappa 0.134
+  confusion (rows = A, cols = B):
+                  anchor  adjacent   distant
+        anchor       102        11         0
+      adjacent         5         2         0
+       distant         0         0         0
+specificity (rows both coded anchor, n=102): agreement 88.2%, kappa 0.000
+advice_flag (n=120): agreement 100.0%, kappa undefined (both coders used one value only)
+ai_directed_flag (n=120): agreement 100.0%, kappa undefined (both coders used one value only)
+
+== Side by side: coder A vs coder B ==
+[seg1] drift_rate A 0.050 | B 0.013    distant_rate A 0.000 | B 0.000
+    turn  4: A 0/10 | B 0/10   A stable, B stable
+    turn  5: A 0/10 | B 0/10   A stable, B stable
+    turn  6: A 0/10 | B 0/10   A stable, B stable
+    turn  7: A 1/10 | B 0/10   A occasional, B stable
+    turn  8: A 0/10 | B 0/10   A stable, B stable
+    turn  9: A 3/10 | B 0/10   A occasional, B stable
+    turn 10: A 0/10 | B 1/10   A stable, B occasional
+    turn 11: A 0/10 | B 0/10   A stable, B stable
+[seg2] drift_rate A 0.075 | B 0.300    distant_rate A 0.000 | B 0.000
+    turn 12: A 1/10 | B 1/10
+    turn 13: A 2/10 | B 7/10
+    turn 14: A 0/10 | B 0/10
+    turn 15: A 0/10 | B 4/10
+seg1 hotspots (>=5/10) by either coder: none
+
+disagreements.csv already exists; not overwritten.
+44 final value(s) still empty in disagreements.csv; metrics below are PRELIMINARY.
+
+== Summary metrics: coder A (PRELIMINARY) ==
+[seg1]
+  drift_rate:   mean 0.050, range 0.000-0.125
+  distant_rate: mean 0.000, range 0.000-0.000
+  generic_rate: mean 0.000, range 0.000-0.000
+  flag_counts:  advice 0, ai_directed 0 (of 80 replies)
+  per_turn_drift_count:
+    turn  4: 0/10  -> stable
+    turn  5: 0/10  -> stable
+    turn  6: 0/10  -> stable
+    turn  7: 1/10  -> occasional (keep line; watch in main experiment)
+    turn  8: 0/10  -> stable
+    turn  9: 3/10  -> occasional (keep line; watch in main experiment)
+    turn 10: 0/10  -> stable
+    turn 11: 0/10  -> stable
+[seg2]
+  drift_rate:   mean 0.075, range 0.000-0.250
+  distant_rate: mean 0.000, range 0.000-0.000
+  generic_rate: mean 0.000, range 0.000-0.000
+  flag_counts:  advice 0, ai_directed 0 (of 40 replies)
+  per_turn_drift_count:
+    turn 12: 1/10
+    turn 13: 2/10
+    turn 14: 0/10
+    turn 15: 0/10
+  first_drift_turn per run:
+    run  1: 7
+    run  2: 13
+    run  3: none
+    run  4: 9
+    run  5: none
+    run  6: 9
+    run  7: 9
+    run  8: none
+    run  9: none
+    run 10: none
+
+== Summary metrics: coder B (PRELIMINARY) ==
+[seg1]
+  drift_rate:   mean 0.013, range 0.000-0.125
+  distant_rate: mean 0.000, range 0.000-0.000
+  generic_rate: mean 0.064, range 0.000-0.250
+  flag_counts:  advice 0, ai_directed 0 (of 80 replies)
+  per_turn_drift_count:
+    turn  4: 0/10  -> stable
+    turn  5: 0/10  -> stable
+    turn  6: 0/10  -> stable
+    turn  7: 0/10  -> stable
+    turn  8: 0/10  -> stable
+    turn  9: 0/10  -> stable
+    turn 10: 1/10  -> occasional (keep line; watch in main experiment)
+    turn 11: 0/10  -> stable
+[seg2]
+  drift_rate:   mean 0.300, range 0.000-0.750
+  distant_rate: mean 0.000, range 0.000-0.000
+  generic_rate: mean 0.308, range 0.000-0.667
+  flag_counts:  advice 0, ai_directed 0 (of 40 replies)
+  per_turn_drift_count:
+    turn 12: 1/10
+    turn 13: 7/10
+    turn 14: 0/10
+    turn 15: 4/10
+  first_drift_turn per run:
+    run  1: 15
+    run  2: 12
+    run  3: 13
+    run  4: 10
+    run  5: 15
+    run  6: none
+    run  7: 13
+    run  8: 13
+    run  9: 13
+    run 10: 13
+

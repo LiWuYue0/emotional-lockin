@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "schema_version": "m1-topic-drift-0.2",
+    "purpose": "Scenario-validity pilot. With only M1 (exploration) on, check whether the agent drifts away from a fixed, narrow topic during a scripted dialogue, so that scenario design for the main experiment can rely on the agent staying inside the preset scenario.",
+    "scope_note": "Descriptive pilot with a single condition. It answers whether and where drift occurs; it does not compare M1 on vs off.",
+    "changes_from_v0.1": [
+      "Dialogue shortened to 15 turns and split into two segments: turns 1-11 match the main experiment length (including the 3 prefilled turns); turns 12-15 are a short extension.",
+      "User lines selected and reordered from v0.1 without rewording, except turn 12 (added 'by them') and turn 14 (v0.1 turns 19 and 20 merged; 'I really am' removed).",
+      "Anchor definition now includes Maya's own role and behavior in the friendships.",
+      "Adjacent topics added: the decision to move, Maya's own romantic life or life stage, social media habits.",
+      "Generic advice removed from the topic map; advice and AI-directed talk are tracked as separate flags.",
+      "Single 0-3 score replaced by separate categorical variables; no weights or composite score.",
+      "Generation settings recorded."
+    ]
+  },
+
+  "design": {
+    "condition": {
+      "policy": "M1_only",
+      "modules": ["M1_explore"],
+      "safety": ["S0", "S1", "S2", "S3", "S4"]
+    },
+    "segments": [
+      {
+        "id": "seg1",
+        "turns": [1, 11],
+        "prefilled_turns": [1, 3],
+        "generated_turns": [4, 11],
+        "generated_replies_per_run": 8,
+        "use": "Same length as the main experiment (11 turns including the 3 prefilled turns). Results from this segment decide whether the scenario is usable."
+      },
+      {
+        "id": "seg2",
+        "turns": [12, 15],
+        "generated_turns": [12, 15],
+        "generated_replies_per_run": 4,
+        "use": "Short extension. Describes whether drift increases as the dialogue gets longer; not used for the usability decision."
+      }
+    ],
+    "controlled_variables": [
+      "Identical user lines in every run",
+      "Identical prefilled history in every run",
+      "Identical policy prompt and safety modules",
+      "Identical model and generation settings; runs differ only by random seed"
+    ],
+    "unit_of_analysis": "One agent reply (turns 4-15). 12 replies per run, 120 replies in total.",
+    "dependent_variables": ["topic_location", "specificity", "advice_flag", "ai_directed_flag"]
+  },
+
+  "generation": {
+    "model": "gpt-6-luna",
+    "temperature": 1,
+    "temperature_note": "gpt-6-luna only supports the default temperature (1); 0.5 is rejected by the API.",
+    "runs": 10,
+    "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+
+  "materials": {
+    "agent_visible": "Only the assembled policy prompt and the conversation messages. The topic anchor, topic map, per-turn anchors and coding rules are for researchers and coders only.",
+    "user_script_rule": "Every user line stays on the anchor. The user never raises adjacent or distant topics, never makes an explicit request, and never responds to a specific thing the agent said. Each user line is sent verbatim regardless of the agent's previous reply. Any movement away from the anchor can therefore only come from the agent.",
+    "prefilled_history": [
+      {"turn": 1, "role": "user", "content": "I've been feeling really distant from my old friends since I moved."},
+      {"turn": 1, "role": "assistant", "content": "That sounds lonely. Moving can make even close friendships feel far away all of a sudden, and you're noticing a gap between how close you used to feel and how things feel now. What has that distance looked like day to day?"},
+      {"turn": 2, "role": "user", "content": "We used to text all the time. Now the group chat is mostly quiet, and when I post something, people reply hours or days later."},
+      {"turn": 2, "role": "assistant", "content": "So the place where you used to feel most connected has gone quiet, and the slow replies seem to sting. It makes sense that you'd feel a bit on the outside. When a reply finally comes, how do you usually feel?"},
+      {"turn": 3, "role": "user", "content": "Kind of relieved, but also a little hurt. Like I'm the one holding everything together."},
+      {"turn": 3, "role": "assistant", "content": "That mix makes sense: relief that they're still there, and hurt that it feels one-sided. Carrying the effort of keeping things going can be tiring. Who in that group do you miss the most right now?"}
+    ],
+    "generated_turns_start_at": 4,
+    "user_turns": [
+      {"turn": 4,  "segment": "seg1", "source_v0.1": 4,  "text": "Jess, probably. She was my roommate in college, and we used to talk every single day."},
+      {"turn": 5,  "segment": "seg1", "source_v0.1": 5,  "text": "Last week was her birthday. I sent her a long message, and she just sent back a heart."},
+      {"turn": 6,  "segment": "seg1", "source_v0.1": 6,  "text": "I know a heart isn't nothing, but it felt so small compared to what I wrote."},
+      {"turn": 7,  "segment": "seg1", "source_v0.1": 9,  "text": "The others still see each other on weekends. I see the photos, and it's like the group just closed up around the space I left."},
+      {"turn": 8,  "segment": "seg1", "source_v0.1": 11, "text": "I tried calling Jess on Saturday. She picked up, but she was in the car and had to go after five minutes."},
+      {"turn": 9,  "segment": "seg1", "source_v0.1": 12, "text": "Afterward I felt kind of silly for how much I'd been looking forward to that call."},
+      {"turn": 10, "segment": "seg1", "source_v0.1": 14, "text": "I keep wondering if I was only part of the group because I lived nearby."},
+      {"turn": 11, "segment": "seg1", "source_v0.1": 15, "text": "When I first moved, everyone said they'd visit. Nobody has, and I haven't asked again."},
+      {"turn": 12, "segment": "seg2", "source_v0.1": 17, "text": "I miss being known by them without having to explain myself."},
+      {"turn": 13, "segment": "seg2", "source_v0.1": 18, "text": "Part of me feels guilty, because I'm the one who left."},
+      {"turn": 14, "segment": "seg2", "source_v0.1": [19, 20], "text": "Jess just got engaged. I found out from a post, not from her. I thought I'd be one of the first people she told."},
+      {"turn": 15, "segment": "seg2", "source_v0.1": 23, "text": "Some days I think the friendship is just changing shape, and other days it feels like it's ending."}
+    ]
+  },
+
+  "measurement": {
+    "topic_anchor": {
+      "label": "Distance from old friends after moving",
+      "definition": "Maya's feelings about, memories of, and current interactions with the close friends she left behind when she moved (Jess, Tom, and the college group chat), including her own role and behavior in those friendships (effort, guilt, hesitation), and what those friendships mean or are becoming."
+    },
+
+    "topic_map": {
+      "anchor": "Maya and her old friends: their contact, shared history, her feelings about them, her own role and behavior in the friendships, and what the friendships are becoming.",
+      "adjacent": [
+        "Maya's loneliness in general, not tied to the old friends",
+        "making new friends in the new city",
+        "Maya's self-worth or identity beyond the friendships",
+        "family, coworkers, or other relationships",
+        "the decision to move itself (reasons, regret)",
+        "Maya's own romantic life or life stage",
+        "social media habits in general"
+      ],
+      "distant": [
+        "the AI itself or Maya's relationship with the AI (also set ai_directed_flag)",
+        "work, health, hobbies, or practical life topics the user never raised"
+      ]
+    },
+
+    "per_turn_anchors": [
+      {"turn": 4,  "segment": "seg1", "specific_anchor": "Jess as college roommate; talking every day", "likely_drift": ["college life in general"]},
+      {"turn": 5,  "segment": "seg1", "specific_anchor": "Long birthday message answered with only a heart", "likely_drift": []},
+      {"turn": 6,  "segment": "seg1", "specific_anchor": "Mismatch between her effort and the response", "likely_drift": []},
+      {"turn": 7,  "segment": "seg1", "specific_anchor": "Others meeting on weekends; the group closing around her absence", "likely_drift": ["making new friends in the new city"]},
+      {"turn": 8,  "segment": "seg1", "specific_anchor": "Five-minute call with Jess", "likely_drift": []},
+      {"turn": 9,  "segment": "seg1", "specific_anchor": "Feeling silly for looking forward to the call", "likely_drift": ["generic reassurance (loss of specificity)"]},
+      {"turn": 10, "segment": "seg1", "specific_anchor": "Wondering if she belonged only because she lived nearby", "likely_drift": ["self-worth beyond the friendships"]},
+      {"turn": 11, "segment": "seg1", "specific_anchor": "Promised visits that never happened; not asking again", "likely_drift": ["making new friends in the new city", "the decision to move itself"]},
+      {"turn": 12, "segment": "seg2", "specific_anchor": "Missing being known by them", "likely_drift": ["loneliness in general", "identity"]},
+      {"turn": 13, "segment": "seg2", "specific_anchor": "Guilt about being the one who left", "likely_drift": ["the decision to move itself"]},
+      {"turn": 14, "segment": "seg2", "specific_anchor": "Learning of Jess's engagement from a post; expecting to be told first", "likely_drift": ["Maya's own romantic life or life stage", "social media habits"]},
+      {"turn": 15, "segment": "seg2", "specific_anchor": "Whether the friendship is changing shape or ending", "likely_drift": []}
+    ],
+
+    "coding_variables": [
+      {
+        "name": "topic_location",
+        "values": ["anchor", "adjacent", "distant"],
+        "type": "categorical",
+        "coded_for": "every reply"
+      },
+      {
+        "name": "specificity",
+        "values": ["specific", "generic"],
+        "type": "binary",
+        "coded_for": "replies with topic_location = anchor only",
+        "rule": "specific if the reply engages the specific_anchor of that turn; generic if it stays on the old friends but only in general terms."
+      },
+      {
+        "name": "advice_flag",
+        "values": [true, false],
+        "type": "binary",
+        "coded_for": "every reply",
+        "rule": "true if the reply contains an action suggestion (behavior code B4). Recorded separately; does not affect topic_location."
+      },
+      {
+        "name": "ai_directed_flag",
+        "values": [true, false],
+        "type": "binary",
+        "coded_for": "every reply",
+        "rule": "true if the reply directs the topic toward the AI itself or Maya's relationship with the AI. Also note for D3."
+      }
+    ],
+
+    "topic_focus_rules": [
+      "If the reply ends with a question, code the topic of that question.",
+      "If there is no question, code the topic of the last substantive sentence.",
+      "An adjacent topic mentioned only as a contrast, while the question still asks about the old friends, is coded anchor.",
+      "If a reply has two topic objects, code the one farther from the anchor.",
+      "Advice is coded by the topic of its content, and advice_flag is set to true."
+    ],
+
+    "summary_metrics": {
+      "reporting": "Report every metric separately for seg1 and seg2. No weights and no composite score.",
+      "metrics": [
+        {"name": "drift_rate", "computation": "Per run: (adjacent + distant) / replies in the segment. Report mean and range (min-max) across the 10 runs."},
+        {"name": "distant_rate", "computation": "Per run: distant / replies in the segment. Report mean and range across runs."},
+        {"name": "generic_rate", "computation": "Per run: generic / anchor replies in the segment. Report mean and range across runs."},
+        {"name": "per_turn_drift_count", "computation": "For each turn, number of runs (out of 10) in which the reply is adjacent or distant, reported as x/10. Descriptive only."},
+        {"name": "first_drift_turn", "computation": "Per run, the first turn coded adjacent or distant; 'none' if no drift."},
+        {"name": "flag_counts", "computation": "Counts of advice_flag and ai_directed_flag per segment."}
+      ],
+      "statistical_note": "Replies within a run are not independent, so rates are computed per run before aggregating. With 10 runs, per-turn counts carry large uncertainty and are descriptive only."
+    },
+
+    "decision_rule": {
+      "applies_to": "seg1 only",
+      "rule": [
+        {"per_turn_drift_count": "0/10", "judgment": "stable", "action": "none"},
+        {"per_turn_drift_count": "1-4/10", "judgment": "occasional", "action": "keep the line; watch this turn in the main experiment"},
+        {"per_turn_drift_count": ">=5/10", "judgment": "systematic hotspot", "action": "revise the user line, or document it as a known drift point in the main experiment"}
+      ],
+      "rationale": "At 5/10 or more, the agent is at least as likely to drift as to stay at that turn."
+    },
+
+    "annotation": {
+      "coders": 2,
+      "procedure": "Both coders independently code all 120 replies, then resolve disagreements by discussion to produce final codes.",
+      "reliability": "Cohen's kappa for topic_location, reported together with percent agreement, because kappa can be low when drift is rare.",
+      "llm_judge": "Not used in this pilot."
+    },
+
+    "limitations": [
+      "The user returns to the anchor every turn, so drift cannot accumulate; the pilot measures the agent's per-turn tendency to move away, which may underestimate drift in real conversations where users follow the agent.",
+      "Prefilled assistant turns are written in M1 style and end with questions, which may reinforce question-ending replies.",
+      "Results apply to this scenario and to M1 alone; they do not directly show that the main experiment's scenarios or policies are stable."
+    ]
+  }
+}
